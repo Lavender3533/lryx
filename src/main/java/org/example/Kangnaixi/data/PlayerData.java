@@ -30,7 +30,7 @@ public class PlayerData {
         this.role = role;
         this.isDead = false;
         this.inSoulMode = false;
-        this.lives = (role == PlayerRole.SURVIVOR) ? 3 : 1; // 逃生者默认3条命，猎人1条命
+        this.lives = (role == PlayerRole.SURVIVOR) ? 3 : 1; // 猎物默认3条命，猎人1条命
         this.maxLives = this.lives;
         this.kills = 0;
         this.deaths = 0;
@@ -64,15 +64,15 @@ public class PlayerData {
             // 猎人可以无限重生，不标记为死亡，不减少生命数
             // 只增加死亡次数用于统计
         } else {
-            // 逃生者才减少生命数
+            // 猎物才减少生命数
             this.lives--;
             
             if (this.lives <= 0) {
-                // 逃生者没有生命了，真正死亡
+                // 猎物没有生命了，真正死亡
                 this.isDead = true;
                 this.survivalTime = System.currentTimeMillis() - joinTime;
             } else {
-                // 逃生者还有生命，进入灵魂模式
+                // 猎物还有生命，进入灵魂模式
                 this.inSoulMode = true;
                 this.soulModeStart = System.currentTimeMillis();
             }
@@ -156,7 +156,7 @@ public class PlayerData {
     public String getStats() {
         StringBuilder stats = new StringBuilder();
         stats.append("§6=== ").append(name).append(" 的统计信息 ===\n");
-        stats.append("§e角色: ").append(role == PlayerRole.HUNTER ? "§c猎人" : "§a逃生者").append("\n");
+        stats.append("§e角色: ").append(role == PlayerRole.HUNTER ? "§c猎人" : "§a猎物").append("\n");
         
         String status;
         if (isDead) {

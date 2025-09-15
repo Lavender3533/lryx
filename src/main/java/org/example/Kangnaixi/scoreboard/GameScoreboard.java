@@ -72,7 +72,7 @@ public class GameScoreboard {
             hunterTeam.setPrefix("§c");
         }
         
-        // 创建逃生者团队（绿色）
+        // 创建猎物团队（绿色）
         Team survivorTeam = scoreboard.getTeam("survivors");
         if (survivorTeam == null) {
             survivorTeam = scoreboard.registerNewTeam("survivors");
@@ -177,14 +177,14 @@ public class GameScoreboard {
             int aliveSurvivors = getAlivePlayersCount(PlayerRole.SURVIVOR);
             
             objective.getScore("§c猎人: §f" + aliveHunters).setScore(line--);
-            objective.getScore("§a逃生者: §f" + aliveSurvivors).setScore(line--);
+            objective.getScore("§a猎物: §f" + aliveSurvivors).setScore(line--);
             
             // 空行
             objective.getScore("§3").setScore(line--);
             
             // 玩家角色
             if (playerData != null) {
-                String roleStr = playerData.getRole() == PlayerRole.HUNTER ? "§c猎人" : "§a逃生者";
+                String roleStr = playerData.getRole() == PlayerRole.HUNTER ? "§c猎人" : "§a猎物";
                 objective.getScore("§e你的角色: " + roleStr).setScore(line--);
                 
                 String status;

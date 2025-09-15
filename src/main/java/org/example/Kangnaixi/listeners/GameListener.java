@@ -176,10 +176,10 @@ public class GameListener implements Listener {
             return; // 让原版处理重生
         }
         
-        // 逃生者死亡：取消死亡事件，手动处理
+        // 猎物死亡：取消死亡事件，手动处理
         event.setCancelled(true);
         
-        // 处理物品掉落（对逃生者生效）
+        // 处理物品掉落（对猎物生效）
         if (!gameManager.getPlugin().getConfigManager().isKeepItemsOnDeath()) {
             // 不保留物品，手动创建掉落物
             Location deathLocation = player.getLocation();
@@ -194,7 +194,7 @@ public class GameListener implements Listener {
             player.setExp(0);
         }
         
-        // 逃生者死亡状态处理
+        // 猎物死亡状态处理
         if (updatedData != null && updatedData.getRole() == org.example.Kangnaixi.game.PlayerRole.SURVIVOR) {
             
             if (updatedData.isDead()) {
@@ -283,7 +283,7 @@ public class GameListener implements Listener {
                     }
                 }, 10L); // 延迟10tick确保重生完成
                 
-                player.sendMessage("§a你已重生！继续追捕逃生者！");
+                player.sendMessage("§a你已重生！继续追捕猎物！");
             }
         }
     }
@@ -498,20 +498,20 @@ public class GameListener implements Listener {
             PlayerData killerData = gameManager.getPlayerData(killer.getUniqueId());
             
             if (killerData != null && killerData.getRole() == PlayerRole.SURVIVOR) {
-                // 逃生者击杀了末影龙，逃生者获胜
-                String message = "§a§l逃生者 §f" + killer.getName() + " §a§l击败了末影龙！逃生者获得胜利！";
+                // 猎物击杀了末影龙，猎物获胜
+                String message = "§a§l猎物 §f" + killer.getName() + " §a§l击败了末影龙！猎物获得胜利！";
                 gameManager.broadcastMessage(message);
                 
                 // 给击杀者特殊奖励统计
                 killerData.onKill();
                 
-                // 结束游戏，逃生者胜利
+                // 结束游戏，猎物胜利
                 gameManager.endGame(GameResult.SURVIVORS_DRAGON);
                 return;
             }
         }
         
-        // 如果不是逃生者击杀，仍然广播消息
+        // 如果不是猎物击杀，仍然广播消息
         String message = "§6末影龙已被击败！";
         if (killer != null) {
             PlayerData killerData = gameManager.getPlayerData(killer.getUniqueId());
@@ -568,10 +568,10 @@ public class GameListener implements Listener {
             
             "§0§l游戏模式说明\n\n" +
             "§c§l猎人：\n" +
-            "§0• 追捕逃生者\n" +
+            "§0• 追捕猎物\n" +
             "§0• 拥有追踪指南针\n" +
             "§0• 可以无限复活\n\n" +
-            "§a§l逃生者：\n" +
+            "§a§l猎物：\n" +
             "§0• 击败末影龙获胜\n" +
             "§0• 拥有多条生命\n" +
             "§0• 死亡后进入灵魂模式",

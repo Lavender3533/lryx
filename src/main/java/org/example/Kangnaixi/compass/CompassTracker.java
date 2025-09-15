@@ -20,13 +20,13 @@ import java.util.*;
 
 /**
  * 猎人指南针追踪系统
- * 为猎人提供追踪逃生者的指南针
+ * 为猎人提供追踪猎物的指南针
  */
 public class CompassTracker {
     
     private final lryx plugin;
     private final GameManager gameManager;
-    private final Map<UUID, UUID> hunterTargets; // 猎人 -> 目标逃生者
+    private final Map<UUID, UUID> hunterTargets; // 猎人 -> 目标猎物
     private final Map<UUID, List<UUID>> availableTargets; // 猎人 -> 可选目标列表
     private BukkitRunnable updateTask;
     
@@ -66,7 +66,7 @@ public class CompassTracker {
         CompassMeta meta = (CompassMeta) compass.getItemMeta();
         meta.setDisplayName("§c§l猎人指南针");
         meta.setLore(Arrays.asList(
-            "§7指向最近的逃生者",
+            "§7指向最近的猎物",
             "§7",
             "§e右键: 切换追踪目标",
             "§e丢出: 切换到下一个目标",
@@ -87,7 +87,7 @@ public class CompassTracker {
     private void assignInitialTarget(Player hunter) {
         List<UUID> targets = getAvailableTargets(hunter);
         if (!targets.isEmpty()) {
-            // 选择最近的逃生者作为初始目标
+            // 选择最近的猎物作为初始目标
             UUID closestTarget = findClosestTarget(hunter, targets);
             if (closestTarget != null) {
                 setHunterTarget(hunter, closestTarget);
@@ -105,7 +105,7 @@ public class CompassTracker {
             Player survivor = Bukkit.getPlayer(survivorUuid);
             PlayerData data = gameManager.getPlayerData(survivorUuid);
             
-            // 只追踪存活的逃生者（包括灵魂模式）
+            // 只追踪存活的猎物（包括灵魂模式）
             if (survivor != null && survivor.isOnline() && data != null && !data.isDead()) {
                 targets.add(survivorUuid);
             }
@@ -175,12 +175,12 @@ public class CompassTracker {
     public void switchToNextTarget(Player hunter) {
         List<UUID> targets = getAvailableTargets(hunter);
         if (targets.isEmpty()) {
-            hunter.sendMessage("§c没有可追踪的逃生者！");
+            hunter.sendMessage("§c没有可追踪的猎物！");
             return;
         }
         
         if (targets.size() == 1) {
-            hunter.sendMessage("§c只有一个逃生者可追踪！");
+            hunter.sendMessage("§c只有一个猎物可追踪！");
             return;
         }
         
@@ -223,7 +223,7 @@ public class CompassTracker {
             CompassMeta meta = (CompassMeta) compass.getItemMeta();
             
             List<String> lore = new ArrayList<>();
-            lore.add("§7指向最近的逃生者");
+            lore.add("§7指向最近的猎物");
             lore.add("§7");
             lore.add("§e右键: 切换追踪目标");
             lore.add("§e丢出: 切换到下一个目标");
@@ -369,7 +369,7 @@ public class CompassTracker {
             // 猎人会无限重生，在重生事件中处理指南针
         }
         
-        // 如果是逃生者死亡，更新所有猎人的目标列表
+        // 如果是猎物死亡，更新所有猎人的目标列表
         if (gameManager.getSurvivors().contains(playerUuid)) {
             for (UUID hunterUuid : gameManager.getHunters()) {
                 Player hunter = Bukkit.getPlayer(hunterUuid);
