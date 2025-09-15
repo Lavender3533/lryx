@@ -1,0 +1,30 @@
+name: lryx
+version: '1.0'
+main: org.example.Kangnaixi.lryx
+api-version: '1.21'
+authors: [ Kangnaixi ]
+description: 猎人游戏插件 - 开源版本
+website: https://github.com/Kangnaixi/lryx
+
+commands:
+  huntergame:
+    description: 猎人游戏主命令
+    usage: /<command> [start|stop|status|stats|rules|help]
+    aliases: [hg, hunter]
+    permission: huntergame.use
+    permission-message: §c你没有权限使用此命令！
+  soul:
+    description: 灵魂模式命令
+    usage: /<command> [random|help]
+    permission: huntergame.use
+    permission-message: §c你没有权限使用此命令！
+
+permissions:
+  huntergame.use:
+    description: 使用猎人游戏基本命令
+    default: true
+  huntergame.admin:
+    description: 管理猎人游戏（开始/停止游戏）
+    default: op
+    children:
+      huntergame.use: true

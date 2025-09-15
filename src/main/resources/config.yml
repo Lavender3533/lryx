@@ -1,0 +1,63 @@
+# 猎人游戏插件配置文件
+
+# 游戏设置
+game:
+  # 最大游戏时间（秒，0为无限制）
+  max-time: 0
+  # 最少玩家数
+  min-players: 2
+  # 猎人比例（0.0-1.0）
+  hunter-percentage: 0.25
+  # 逃生者生命数
+  survivor-lives: 3
+  # 灵魂模式持续时间（秒）
+  soul-mode-duration: 30
+
+# 游戏规则
+rules:
+  # 是否允许PvP
+  allow-pvp: true
+  # 猎人是否可以破坏方块
+  hunter-can-break-blocks: true
+  # 逃生者是否可以破坏方块
+  survivor-can-break-blocks: true
+  # 是否允许摔落伤害
+  allow-fall-damage: true
+  # 是否允许怪物伤害
+  allow-mob-damage: false
+  # 猎人速度等级（0-2）
+  hunter-speed-level: 1
+  # 逃生者速度等级（0-2）
+  survivor-speed-level: 0
+  # 是否启用末影龙胜利条件
+  enable-dragon-victory: true
+  # 死亡是否保留物品（关闭掉落）
+  keep-items-on-death: false
+  # 是否优先考虑玩家角色偏好
+  prioritize-player-preference: true
+
+# 安全区设置
+safe-zone:
+  # 是否启用安全区
+  enabled: false
+  # 安全区半径
+  radius: 50.0
+  # 安全区世界名称
+  world: "world"
+  # 安全区中心坐标
+  x: 0.0
+  y: 64.0
+  z: 0.0
+
+# 消息设置
+messages:
+  # 消息前缀
+  prefix: "§8[§6猎人游戏§8] §r"
+  # 游戏开始消息 {hunters} 和 {survivors} 会被替换为实际数量
+  game-start: "§6游戏开始！猎人：§c{hunters}人 §6逃生者：§a{survivors}人"
+  # 猎人胜利消息
+  hunters-win: "§c§l猎人获得胜利！"
+  # 逃生者胜利消息
+  survivors-win: "§a§l逃生者获得胜利！"
+  # 平局消息
+  game-draw: "§e§l游戏平局！"
